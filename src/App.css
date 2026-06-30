@@ -1,0 +1,196 @@
+/* Kinto Theme Variables */
+:root {
+  /* Vibrant but soft background colors */
+  --bg-gradient-start: #eeefff; 
+  --bg-gradient-end: #e0f2fe;
+  --grid-color: rgba(59, 130, 246, 0.1); /* Subtle blue grid lines */
+
+  --border-color: #1a1a1a;
+  --shadow-color: #1a1a1a;
+  
+  /* Note Shades (Pastels) */
+  --shade-1: #fff4e5; /* Muted Orange */
+  --shade-2: #e5f4ff; /* Muted Blue */
+  --shade-3: #f0f7e6; /* Muted Green */
+  --shade-4: #f9e5ff; /* Muted Purple */
+}
+
+body {
+  /* Colorful Gradient Background */
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  
+  /* Adding a "Designer Grid" Pattern */
+  background-image: 
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 30px 30px;
+  
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--border-color);
+}
+.container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  margin-bottom: 40px;
+  display: inline-block;
+  background: #1a1a1a; /* Black background for the title */
+  color: white;
+  padding: 5px 20px;
+  transform: rotate(-1deg); /* Slight tilt for that designer feel */
+  box-shadow: 8px 8px 0px #3b82f6; /* Bright blue shadow */
+}
+
+/* Info Banner - Kinto Style */
+.info-banner {
+  background: white;
+  border: 2px solid var(--border-color);
+  padding: 15px 20px;
+  border-radius: 4px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 4px 4px 0px var(--shadow-color);
+}
+
+/* Input Area - Thick Borders */
+.input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: white;
+  border: 2px solid var(--border-color);
+  padding: 20px;
+  border-radius: 4px;
+  margin-bottom: 50px;
+  box-shadow: 6px 6px 0px var(--shadow-color);
+}
+
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 100px;
+  outline: none;
+  background: #fff;
+}
+
+/* Kinto Buttons - Thick Outlines */
+.btn-base {
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  background: white;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn-base:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px var(--shadow-color);
+}
+
+.btn-base:active {
+  transform: translate(0px, 0px);
+  box-shadow: 0px 0px 0px var(--shadow-color);
+}
+
+.add-btn { background: #1a1a1a; color: white; width: fit-content; align-self: flex-end;}
+.dismiss-btn { background: #eee; font-size: 0.8rem; }
+
+/* Grid Layout */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* Note Cards - Different Shades */
+.note-card {
+  border: 2px solid var(--border-color);
+  padding: 24px;
+  border-radius: 4px;
+  background: white;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  /* Stronger Hard Shadow */
+  box-shadow: 8px 8px 0px var(--shadow-color); 
+  cursor: grab;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Hover effect: Move the card up when hovered */
+.note-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0px var(--shadow-color);
+}
+
+/* Cycling the shades */
+.note-card:nth-child(4n+1) { background-color: var(--shade-1); }
+.note-card:nth-child(4n+2) { background-color: var(--shade-2); }
+.note-card:nth-child(4n+3) { background-color: var(--shade-3); }
+.note-card:nth-child(4n+4) { background-color: var(--shade-4); }
+
+.note-title {
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 5px;
+}
+
+.note-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  flex-grow: 1;
+}
+
+/* Actions at the bottom of card */
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 15px;
+}
+
+.heading-btn {
+  background: white;
+  border: 2px solid var(--border-color);
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.note-card:hover .heading-btn { opacity: 1; }
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #d00;
+  font-weight: 800;
+  font-size: 0.75rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  text-decoration: underline;
+}
